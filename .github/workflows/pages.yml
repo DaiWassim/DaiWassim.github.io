@@ -26,5 +26,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      # GitHub's built-in "Deploy from a branch" also runs on each push and would publish
+      # the whole repository. Wait so this deploy finishes last. Remove this step once
+      # Settings > Pages > Source is set to "GitHub Actions".
+      - run: sleep 90
       - id: deployment
         uses: actions/deploy-pages@v4
