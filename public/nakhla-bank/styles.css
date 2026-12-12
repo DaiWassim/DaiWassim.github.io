@@ -133,3 +133,6 @@ dialog h2 { margin-top: 0; }
   th, td { padding: .6rem .4rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.doc { max-width: 40rem; margin-inline: auto; padding: 1.5rem 1rem 3rem; }
+.doc li { margin-bottom: .5rem; }
+a { color: var(--shutter); text-underline-offset: 3px; }

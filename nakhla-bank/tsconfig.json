@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "nodenext",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": [],
+    "strict": true,
+    "noUnusedLocals": true,
+    "rootDir": "web",
+    "outDir": "../public/nakhla-bank",
+    "newLine": "lf"
+  },
+  "include": ["web/**/*.mts"]
+}

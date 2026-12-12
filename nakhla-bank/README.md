@@ -14,6 +14,40 @@ Live demo: https://daiwassim.github.io/nakhla-bank/
 - Loan and Murabaha estimate (example rates)
 - Signed-in devices, activity log, password change, automatic sign-out
 
+## Languages and where they are
+
+| Language | Folder | What it does |
+| --- | --- | --- |
+| TypeScript | `web/` | Web interface and business rules. `npm run build` writes `../public/nakhla-bank/` |
+| HTML | `../public/nakhla-bank/` | Entry page and help pages in three languages |
+| JavaScript | `server/` | Node server |
+| Dart | `mobile/` | Flutter app: sign in and see accounts |
+| PLpgSQL | `db/` | PostgreSQL ledger: transfers, limits, tamper-evident audit log |
+| Python | `tools/risk_report/` | Flags unusual debits in a CSV statement |
+| Rust | `tools/statement_check/` | Checks that a CSV statement adds up |
+
+The PostgreSQL ledger is tested on its own. The server still stores its data in SQLite.
+
+## Run the other parts
+
+```sh
+npm run build                                   # needs TypeScript (tsc)
+./db/test.sh                                    # needs PostgreSQL
+python3 tools/risk_report/report.py statement.csv
+cargo run --manifest-path tools/statement_check/Cargo.toml -- statement.csv
+```
+
+Mobile app (needs Flutter), with the server already running:
+
+```sh
+cd mobile
+flutter create --platforms=android .   # creates the Android folder once
+adb reverse tcp:3000 tcp:3000          # lets the phone reach localhost:3000
+flutter run
+```
+
+A release build also needs the `INTERNET` permission in `android/app/src/main/AndroidManifest.xml`.
+
 ## Two versions, one interface
 
 | | Demo (GitHub Pages) | Server |
@@ -21,7 +55,7 @@ Live demo: https://daiwassim.github.io/nakhla-bank/
 | Where data lives | The browser tab | SQLite on the server |
 | Real security controls | No, it only shows the screens | Yes |
 
-The interface is in `../public/nakhla-bank/`. The server is in `server/`.
+The interface is written in `web/` and built into `../public/nakhla-bank/`. The server is in `server/`.
 
 ## Run the server
 

@@ -1,2 +1,4 @@
 .data/
 .env
+__pycache__/
+tools/statement_check/target/

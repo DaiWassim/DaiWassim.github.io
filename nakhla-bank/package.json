@@ -5,6 +5,7 @@
   "type": "module",
   "engines": { "node": ">=22.13" },
   "scripts": {
+    "build": "tsc -p .",
     "seed": "node server/seed.mjs",
     "start": "node server/index.mjs",
     "test": "node --test test/*.test.mjs"

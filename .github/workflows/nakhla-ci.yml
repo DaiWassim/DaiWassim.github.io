@@ -1,0 +1,49 @@
+name: Nakhla Bank tests
+on:
+  push:
+    paths: ['nakhla-bank/**', 'public/nakhla-bank/**', '.github/workflows/nakhla-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    name: TypeScript and server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g typescript@7.0.2
+      - run: tsc -p .
+        working-directory: nakhla-bank
+      - name: Published files match the TypeScript source
+        run: git diff --exit-code -- public/nakhla-bank
+      - run: npm test
+        working-directory: nakhla-bank
+  ledger:
+    name: PostgreSQL ledger
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: nakhla-bank/db/test.sh
+  tools:
+    name: Python and Rust tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest
+        working-directory: nakhla-bank/tools/risk_report
+      - run: cargo test
+        working-directory: nakhla-bank/tools/statement_check
+  mobile:
+    name: Dart and Flutter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Flutter
+        run: |
+          git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get && flutter analyze --no-fatal-infos && flutter test
+        working-directory: nakhla-bank/mobile
