@@ -1,0 +1,12 @@
+{
+  "name": "nakhla-bank",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "seed": "node server/seed.mjs",
+    "start": "node server/index.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
